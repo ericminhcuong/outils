@@ -84,6 +84,11 @@ h2{margin:0;font-weight:500;font-size:15px;color:var(--gris)}
 footer{padding:20px 16px 40px;display:flex;flex-wrap:wrap;gap:0 22px;color:var(--gris);align-items:center}
 footer a,footer button{min-height:44px;padding:0;display:inline-flex;align-items:center;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--encre)}
 #reseau{flex-basis:100%;margin:0}
+/* une matière d'aquarelle, très claire, dans chaque carré (Éric, 29 déc. 2026) */
+.aplats .g a,.aplats .g .loin{position:relative;isolation:isolate}
+.aplats .g a::before,.aplats .g .loin::before{content:"";position:absolute;inset:0;z-index:-1;background:url(lavis.webp) var(--x,0) var(--y,0)/640px 420px;pointer-events:none}
+.aplats .g>div>:nth-child(2){--x:-210px;--y:-90px}.aplats .g>div>:nth-child(3){--x:-400px;--y:-230px}.aplats .g>div>:nth-child(4){--x:-90px;--y:-300px}.aplats .g>div>:nth-child(5){--x:-300px;--y:-170px}
+.aplats section:nth-of-type(even) .g>div,.aplats section:nth-of-type(even)>div{--x:-150px;--y:-60px}
 </style>
 </head>
 <body class="aplats">
@@ -102,37 +107,38 @@ footer a,footer button{min-height:44px;padding:0;display:inline-flex;align-items
    Quand un partage change sur claude.ai, on change ce mot ici, et VERSION dans sw.js.
    Relevé le 29 décembre 2026. */
 const A="https://claude.ai/artifact/",N="#161616",B="#fff";
+const MAC=/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
 const OUTILS=[
 ["pour tout le monde",[
- ["Mes notes","un carnet, sur ton appareil","https://ericminhcuong.github.io/notes/","#ecd9a0",N,"tous"],
- ["Le site","shonen.info","https://www.shonen.info/","#a5dbd6",N,"tous"],
- ["Créations","les pièces","https://www.shonen.info/creations","#f4b3a3",N,"tous"],
- ["Calendrier","les dates publiques","https://www.shonen.info/calendrier-1","#d3e08a",N,"tous"]]],
+ ["Mes notes","un carnet, sur ton appareil","https://ericminhcuong.github.io/notes/","#ffe169",N,"tous"],
+ ["Le site","shonen.info","https://www.shonen.info/","#4fdcc8",N,"tous"],
+ ["Créations","les pièces","https://www.shonen.info/creations","#ff9580",N,"tous"],
+ ["Calendrier","les dates publiques","https://www.shonen.info/calendrier-1","#c6ec45",N,"tous"]]],
 ["la chaîne",[
- ["Visio","on se parle",A+"THxMmG2NBxEcEXe7ijLRna","#c4c4c4",N,"prive"],
- ["To-do","on se répartit les tâches",A+"38HWoycsz9k2xFw3E5g8wB","#f2dc8a",N,"prive"],
- ["Carnet","on relance",A+"5GrwroELUaNS8b96s5PiET","#f5b56b",N,"equipe"],
- ["Feuilles de route","on part en tournée",A+"HVhqn4q6AkTXqpbMmjkywW","#b4d8b6",N,"equipe"],
- ["Agenda","six mois d’un coup d’œil",A+"R4uwSnUqJErqLZMwtsMBWU","#8fb2f7",N,"prive"]]],
+ ["Visio","on se parle",A+"THxMmG2NBxEcEXe7ijLRna","#ff8f7d",N,"prive"],
+ ["To-do","on se répartit les tâches",A+"38HWoycsz9k2xFw3E5g8wB","#ffd83d",N,"prive"],
+ ["Carnet","on relance",A+"5GrwroELUaNS8b96s5PiET","#ffa63d",N,"equipe"],
+ ["Feuilles de route","on part en tournée",A+"HVhqn4q6AkTXqpbMmjkywW","#93e05c",N,"equipe"],
+ ["Agenda","six mois d’un coup d’œil",A+"R4uwSnUqJErqLZMwtsMBWU","#6a9fff",N,"prive"]]],
 ["parler, écrire",[
- ["La boucle","messagerie d’équipe",A+"M92mL1efwSscWE3h8GohWM","#c9c7e6",N,"prive"],
- ["Courrier","s’ouvre sur le Mac","","#d4d4d4",N,"prive"]]],
+ ["La boucle","messagerie d’équipe",A+"M92mL1efwSscWE3h8GohWM","#b5a8ff",N,"prive"],
+ ["Courrier","mes mails",MAC?"shonen-app://courrier":"","#6cec88",N,"prive"]]],
 ["projets et com",[
- ["Carte des projets","pièces, lieux, dates",A+"X78i2hRReMiEar8pK8SSdp","#b0d3df",N,"prive"],
- ["Fil réseaux","les chiffres en direct",A+"TF857Wf6rpug3BNXV67HaZ","#e9bfe0",N,"prive"],
- ["Point com","le bilan de la semaine",A+"7SMgcsDrQaP3qDUUN5j3mK","#eab3ac",N,"prive"]]],
+ ["Carte des projets","pièces, lieux, dates",A+"X78i2hRReMiEar8pK8SSdp","#5fd0f0",N,"prive"],
+ ["Fil réseaux","les chiffres en direct",A+"TF857Wf6rpug3BNXV67HaZ","#ff96e3",N,"prive"],
+ ["Point com","le bilan de la semaine",A+"7SMgcsDrQaP3qDUUN5j3mK","#ff8299",N,"prive"]]],
 ["dessin et musique",[
- ["Alphabet","composer les pages",A+"RZEZ9zFA6Nq4DvmZgEixRf","#cbbcec",N,"prive"],
- ["Atelier dessins","les dessins de la revue",A+"H7BFGjqV4sYiKL4F6YVuYv","#b0c6e8",N,"prive"],
- ["Table à calques","détourer, retoucher",A+"Vrva5DGngn7MtHiaiJeUBz","#e6cfa8",N,"prive"],
- ["Scratch","couper, mixer un morceau",A+"AMXPXDB8QgXTidCzJhZH1i","#f2bea0",N,"prive"]]]];
+ ["Alphabet","composer les pages",A+"RZEZ9zFA6Nq4DvmZgEixRf","#c492ff",N,"prive"],
+ ["Atelier dessins","les dessins de la revue",A+"H7BFGjqV4sYiKL4F6YVuYv","#78b5ff",N,"prive"],
+ ["Table à calques","détourer, retoucher",A+"Vrva5DGngn7MtHiaiJeUBz","#ffc75c",N,"prive"],
+ ["Scratch","couper, mixer un morceau",A+"AMXPXDB8QgXTidCzJhZH1i","#ff965c",N,"prive"]]]];
 const REVUE=[
  ["Atelier de la revue","",A+"5aPY8QmJyw4bT3PKX3W7vS","#bdbdbd",N,"prive"],
  ["Chemin de fer","",A+"Nra73kaRcN7KFXKRkNKMTh","#bdbdbd",N,"prive"],
  ["Bouclage","",A+"GN3wVeNHdv8hCo7ewEtCi3","#bdbdbd",N,"prive"],
  ["Fond continu","",A+"KGpgRg5G72C1s68cx4axWe","#bdbdbd",N,"prive"]];
 const $=i=>document.getElementById(i),garde={lis(k){try{return localStorage.getItem("outils-"+k)}catch{return null}},ecris(k,v){try{localStorage.setItem("outils-"+k,v)}catch{}}};
-const tuile=([n,d,u,c,e])=>{const s=`style="--c:${c};--e:${e}"`,x=`<i></i><b>${n}</b><span>${d}</span>`;return u?`<a href="${u}" target="_blank" rel="noopener noreferrer" ${s}>${x}</a>`:`<div class="loin" ${s}>${x}</div>`};
+const tuile=([n,d,u,c,e])=>{const s=`style="--c:${c};--e:${e}"`,x=`<i></i><b>${n}</b><span>${u||!d?d:"s’ouvre sur le Mac"}</span>`;return u?`<a href="${u}"${u.startsWith("shonen-app")?"":` target="_blank" rel="noopener noreferrer"`} ${s}>${x}</a>`:`<div class="loin" ${s}>${x}</div>`};
 const groupe=(t,l)=>l.length?`<section class="g">${t?`<h2>${t}</h2>`:""}<div class="${t==="la chaîne"?"chaine":"n"+Math.min(l.length,4)}">${l.map(tuile).join("")}</div></section>`:"";
 const partie=t=>`<h2 class="partie">${t}</h2>`;
 const fermes=(t,p,l)=>l.length?`<section class="fermes">${partie(t)}<p>${p}</p><ul>${l.map(x=>`<li style="--c:${x[3]}"><i></i>${x[0]}</li>`).join("")}</ul></section>`:"";

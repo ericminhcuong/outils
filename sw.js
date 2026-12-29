@@ -1,8 +1,8 @@
 /* Outils Shōnen, hors ligne.
    À chaque changement de la page : changer VERSION, puis envoyer les fichiers. */
-const VERSION="2026-12-29.2";
+const VERSION="2026-12-29.3";
 const PREFIXE="outils-shonen-",CACHE=PREFIXE+VERSION;
-const FICHIERS=["./","manifest.webmanifest","familjen-latin.woff2","familjen-latin-ext.woff2","icone-180.png","icone-192.png","icone-512.png","icone-512-maskable.png"];
+const FICHIERS=["./","manifest.webmanifest","familjen-latin.woff2","familjen-latin-ext.woff2","lavis.webp","icone-180.png","icone-192.png","icone-512.png","icone-512-maskable.png"];
 const adresse=f=>new URL(f,self.registration.scope).href;
 
 self.addEventListener("install",e=>{
