@@ -84,11 +84,6 @@ h2{margin:0;font-weight:500;font-size:15px;color:var(--gris)}
 footer{padding:20px 16px 40px;display:flex;flex-wrap:wrap;gap:0 22px;color:var(--gris);align-items:center}
 footer a,footer button{min-height:44px;padding:0;display:inline-flex;align-items:center;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--encre)}
 #reseau{flex-basis:100%;margin:0}
-/* une matière d'aquarelle, très claire, dans chaque carré (Éric, 29 déc. 2026) */
-.aplats .g a,.aplats .g .loin{position:relative;isolation:isolate}
-.aplats .g a::before,.aplats .g .loin::before{content:"";position:absolute;inset:0;z-index:-1;background:url(lavis.webp) var(--x,0) var(--y,0)/640px 420px;pointer-events:none}
-.aplats .g>div>:nth-child(2){--x:-210px;--y:-90px}.aplats .g>div>:nth-child(3){--x:-400px;--y:-230px}.aplats .g>div>:nth-child(4){--x:-90px;--y:-300px}.aplats .g>div>:nth-child(5){--x:-300px;--y:-170px}
-.aplats section:nth-of-type(even) .g>div,.aplats section:nth-of-type(even)>div{--x:-150px;--y:-60px}
 </style>
 </head>
 <body class="aplats">
@@ -110,28 +105,28 @@ const A="https://claude.ai/artifact/",N="#161616",B="#fff";
 const MAC=/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
 const OUTILS=[
 ["pour tout le monde",[
- ["Mes notes","un carnet, sur ton appareil","https://ericminhcuong.github.io/notes/","#ffe169",N,"tous"],
- ["Le site","shonen.info","https://www.shonen.info/","#4fdcc8",N,"tous"],
- ["Créations","les pièces","https://www.shonen.info/creations","#ff9580",N,"tous"],
- ["Calendrier","les dates publiques","https://www.shonen.info/calendrier-1","#c6ec45",N,"tous"]]],
+ ["Mes notes","un carnet, sur ton appareil","https://ericminhcuong.github.io/notes/","#f5dd87",N,"tous"],
+ ["Le site","shonen.info","https://www.shonen.info/","#7edbd0",N,"tous"],
+ ["Créations","les pièces","https://www.shonen.info/creations","#f9a693",N,"tous"],
+ ["Calendrier","les dates publiques","https://www.shonen.info/calendrier-1","#cde56b",N,"tous"]]],
 ["la chaîne",[
- ["Visio","on se parle",A+"THxMmG2NBxEcEXe7ijLRna","#ff8f7d",N,"prive"],
- ["To-do","on se répartit les tâches",A+"38HWoycsz9k2xFw3E5g8wB","#ffd83d",N,"prive"],
- ["Carnet","on relance",A+"5GrwroELUaNS8b96s5PiET","#ffa63d",N,"equipe"],
- ["Feuilles de route","on part en tournée",A+"HVhqn4q6AkTXqpbMmjkywW","#93e05c",N,"equipe"],
- ["Agenda","six mois d’un coup d’œil",A+"R4uwSnUqJErqLZMwtsMBWU","#6a9fff",N,"prive"]]],
+ ["Visio","on se parle",A+"THxMmG2NBxEcEXe7ijLRna","#f5a194",N,"prive"],
+ ["To-do","on se répartit les tâches",A+"38HWoycsz9k2xFw3E5g8wB","#f8da67",N,"prive"],
+ ["Carnet","on relance",A+"5GrwroELUaNS8b96s5PiET","#faae56",N,"equipe"],
+ ["Feuilles de route","on part en tournée",A+"HVhqn4q6AkTXqpbMmjkywW","#a5dc8e",N,"equipe"],
+ ["Agenda","six mois d’un coup d’œil",A+"R4uwSnUqJErqLZMwtsMBWU","#7ea9fb",N,"prive"]]],
 ["parler, écrire",[
- ["La boucle","messagerie d’équipe",A+"M92mL1efwSscWE3h8GohWM","#b5a8ff",N,"prive"],
- ["Courrier","mes mails",MAC?"shonen-app://courrier":"","#6cec88",N,"prive"]]],
+ ["La boucle","messagerie d’équipe",A+"M92mL1efwSscWE3h8GohWM","#c0b9f1",N,"prive"],
+ ["Courrier","mes mails",MAC?"shonen-app://courrier":"","#92e3a3",N,"prive"]]],
 ["projets et com",[
- ["Carte des projets","pièces, lieux, dates",A+"X78i2hRReMiEar8pK8SSdp","#5fd0f0",N,"prive"],
- ["Fil réseaux","les chiffres en direct",A+"TF857Wf6rpug3BNXV67HaZ","#ff96e3",N,"prive"],
- ["Point com","le bilan de la semaine",A+"7SMgcsDrQaP3qDUUN5j3mK","#ff8299",N,"prive"]]],
+ ["Carte des projets","pièces, lieux, dates",A+"X78i2hRReMiEar8pK8SSdp","#8cd2e7",N,"prive"],
+ ["Fil réseaux","les chiffres en direct",A+"TF857Wf6rpug3BNXV67HaZ","#f3ade1",N,"prive"],
+ ["Point com","le bilan de la semaine",A+"7SMgcsDrQaP3qDUUN5j3mK","#f39da3",N,"prive"]]],
 ["dessin et musique",[
- ["Alphabet","composer les pages",A+"RZEZ9zFA6Nq4DvmZgEixRf","#c492ff",N,"prive"],
- ["Atelier dessins","les dessins de la revue",A+"H7BFGjqV4sYiKL4F6YVuYv","#78b5ff",N,"prive"],
- ["Table à calques","détourer, retoucher",A+"Vrva5DGngn7MtHiaiJeUBz","#ffc75c",N,"prive"],
- ["Scratch","couper, mixer un morceau",A+"AMXPXDB8QgXTidCzJhZH1i","#ff965c",N,"prive"]]]];
+ ["Alphabet","composer les pages",A+"RZEZ9zFA6Nq4DvmZgEixRf","#c8a9f5",N,"prive"],
+ ["Atelier dessins","les dessins de la revue",A+"H7BFGjqV4sYiKL4F6YVuYv","#97bef2",N,"prive"],
+ ["Table à calques","détourer, retoucher",A+"Vrva5DGngn7MtHiaiJeUBz","#f1cb86",N,"prive"],
+ ["Scratch","couper, mixer un morceau",A+"AMXPXDB8QgXTidCzJhZH1i","#f8ac81",N,"prive"]]]];
 const REVUE=[
  ["Atelier de la revue","",A+"5aPY8QmJyw4bT3PKX3W7vS","#bdbdbd",N,"prive"],
  ["Chemin de fer","",A+"Nra73kaRcN7KFXKRkNKMTh","#bdbdbd",N,"prive"],
