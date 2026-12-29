@@ -60,7 +60,7 @@ h2{margin:0;font-weight:500;font-size:15px;color:var(--gris)}
 .aplats .g span{font-size:14px;line-height:1.2}
 .aplats .g i{display:none}
 .aplats .g>div.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:679px){.aplats .n3 b{font-size:19px}.aplats .n3 a,.aplats .n3 .loin{padding:12px 10px}}
+@media(max-width:679px){#looks button{padding:0 9px}.aplats .n3 b{font-size:19px}.aplats .n3 a,.aplats .n3 .loin{padding:12px 10px}}
 .aplats .g>div.chaine{grid-template-columns:minmax(0,1fr)}
 .aplats .chaine a{min-height:68px;gap:4px;justify-content:center}
 @media(min-width:680px){.aplats .g>div.chaine{grid-template-columns:repeat(5,minmax(0,1fr))}.aplats .chaine a{min-height:132px;justify-content:space-between}}
@@ -84,10 +84,50 @@ h2{margin:0;font-weight:500;font-size:15px;color:var(--gris)}
 footer{padding:20px 16px 40px;display:flex;flex-wrap:wrap;gap:0 22px;color:var(--gris);align-items:center}
 footer a,footer button{min-height:44px;padding:0;display:inline-flex;align-items:center;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--encre)}
 #reseau{flex-basis:100%;margin:0}
+
+/* toute la fenêtre (Éric, 29 déc. 2026) */
+header,main,#acces,#installer,footer{max-width:none}
+@media(min-width:680px){
+.aplats .g>div.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.aplats .g a,.aplats .loin{min-height:112px}
+.aplats .g b{font-size:clamp(23px,2.1vw,38px)}.aplats .g span{font-size:clamp(14px,1.05vw,18px)}
+}
+@media(max-width:679px){.aplats .n5 a:last-child{grid-column:1/-1;min-height:68px}}
+@media(max-width:679px){.nuit .n5 a:last-child{grid-column:1/-1;min-height:68px}}
+/* revue : blanc, une seule graisse, la couleur en bandeau */
+.revue main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px 28px;padding:6px 16px 20px}
+.revue .partie,.revue .fermes{grid-column:1/-1}
+.revue .partie{font-weight:400;padding:10px 0 0}
+.revue h2{padding:0 0 8px}
+.revue .g>div{grid-template-columns:minmax(0,1fr)}
+.revue .g:has(>div:only-child){grid-column:1/-1}
+.revue .g>div:only-child{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 28px}
+.revue .g a,.revue .loin{display:block;padding:0 0 14px}
+.revue .g i{display:block;height:10px;background:var(--c);margin-bottom:8px}
+.revue .g b{display:block;font-weight:400;font-size:clamp(30px,2.6vw,44px);line-height:1;letter-spacing:-.035em}
+.revue .g span{display:block;font-size:15px;line-height:1.25;margin-top:5px;color:var(--gris)}
+.revue .g a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.revue h1{font-weight:400}
+/* nuit : fond sombre, les noms prennent la couleur */
+.nuit{--encre:#f3f1ec;--gris:#a9a69f;--trait:#333;--fond:#141414;color-scheme:dark}
+.nuit h2{padding:14px 16px 6px}.nuit .partie{padding:20px 16px 8px}
+.nuit .g>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+@media(min-width:680px){.nuit .g>div{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.nuit .g a,.nuit .loin{min-height:104px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#1f1f1f;border-top:4px solid var(--c)}
+.nuit .g i{display:none}
+.nuit .g b{font-size:clamp(22px,1.9vw,32px);line-height:1;letter-spacing:-.03em;color:var(--c)}
+.nuit .g span{font-size:14px;line-height:1.2;color:var(--encre)}
+.nuit .g a:hover{background:#2a2a2a}
+.nuit .fermes{padding:0 16px}.nuit .fermes .partie{padding-left:0}
+.nuit #looks,.nuit #acces div{background:#2a2a2a}
+.nuit #looks button[aria-pressed=true],.nuit #acces button[aria-pressed=true]{background:#f3f1ec;color:#141414}
+.nuit a:focus-visible,.nuit button:focus-visible{outline-color:#f3f1ec}
+.nuit button[aria-pressed=true]:focus-visible{outline-color:#141414}
+.nuit #installer{background:#2a2a2a}
 </style>
 </head>
 <body class="aplats">
-<header><h1>Outils Shōnen</h1><div id="looks" role="group" aria-label="Présentation"><button type="button" data-look="aplats">aplats</button><button type="button" data-look="liste">liste</button></div></header>
+<header><h1>Outils Shōnen</h1><div id="looks" role="group" aria-label="Présentation"><button type="button" data-look="aplats">aplats</button><button type="button" data-look="liste">liste</button><button type="button" data-look="revue">revue</button><button type="button" data-look="nuit">nuit</button></div></header>
 <section id="acces" aria-label="Ce que tu peux ouvrir"><div role="group" aria-label="Avec quel compte"><button type="button" data-qui="sans">sans Claude</button><button type="button" data-qui="equipe">équipe</button><button type="button" data-qui="tout">tout</button></div><p id="dit" aria-live="polite"></p></section>
 <section id="installer" aria-label="Installer" hidden><p><b id="i-titre"></b><span id="i-texte"></span></p><button type="button" id="poser" hidden>Installer</button><button type="button" id="cacher">Masquer</button></section>
 <main id="page"></main>
@@ -106,6 +146,7 @@ const MAC=/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1);
 const OUTILS=[
 ["pour tout le monde",[
  ["Mes notes","un carnet, sur ton appareil","https://ericminhcuong.github.io/notes/","#f5dd87",N,"tous"],
+ ["Messagerie Slack","l’équipe, sans Claude","https://app.slack.com/client","#d9b8e8",N,"tous"],
  ["Le site","shonen.info","https://www.shonen.info/","#7edbd0",N,"tous"],
  ["Créations","les pièces","https://www.shonen.info/creations","#f9a693",N,"tous"],
  ["Calendrier","les dates publiques","https://www.shonen.info/calendrier-1","#cde56b",N,"tous"]]],
@@ -134,7 +175,7 @@ const REVUE=[
  ["Fond continu","",A+"KGpgRg5G72C1s68cx4axWe","#bdbdbd",N,"prive"]];
 const $=i=>document.getElementById(i),garde={lis(k){try{return localStorage.getItem("outils-"+k)}catch{return null}},ecris(k,v){try{localStorage.setItem("outils-"+k,v)}catch{}}};
 const tuile=([n,d,u,c,e])=>{const s=`style="--c:${c};--e:${e}"`,x=`<i></i><b>${n}</b><span>${u||!d?d:"s’ouvre sur le Mac"}</span>`;return u?`<a href="${u}"${u.startsWith("shonen-app")?"":` target="_blank" rel="noopener noreferrer"`} ${s}>${x}</a>`:`<div class="loin" ${s}>${x}</div>`};
-const groupe=(t,l)=>l.length?`<section class="g">${t?`<h2>${t}</h2>`:""}<div class="${t==="la chaîne"?"chaine":"n"+Math.min(l.length,4)}">${l.map(tuile).join("")}</div></section>`:"";
+const groupe=(t,l)=>l.length?`<section class="g">${t?`<h2>${t}</h2>`:""}<div class="${t==="la chaîne"?"chaine":"n"+Math.min(l.length,5)}">${l.map(tuile).join("")}</div></section>`:"";
 const partie=t=>`<h2 class="partie">${t}</h2>`;
 const fermes=(t,p,l)=>l.length?`<section class="fermes">${partie(t)}<p>${p}</p><ul>${l.map(x=>`<li style="--c:${x[3]}"><i></i>${x[0]}</li>`).join("")}</ul></section>`:"";
 const TOUT=OUTILS.flatMap(g=>g[1]).concat(REVUE),pour=q=>TOUT.filter(x=>x[5]===q);
@@ -157,7 +198,7 @@ function montre(q){
   document.querySelectorAll("[data-qui]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.qui===q));
   reseau();
 }
-function look(v){if(v!=="liste")v="aplats";document.body.className=v;document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===v))}
+function look(v){if(!["liste","revue","nuit"].includes(v))v="aplats";const t=document.querySelector('meta[name="theme-color"]');if(t)t.content=v==="nuit"?"#141414":"#ffffff";document.body.className=v;document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===v))}
 function reseau(){$("reseau").hidden=navigator.onLine!==false}
 addEventListener("online",reseau);addEventListener("offline",reseau);
 document.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{look(b.dataset.look);garde.ecris("look",b.dataset.look)});
