@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outils Shōnen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Les outils de la compagnie Shōnen, sur un seul écran.">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outils">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="preload" href="familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(familjen-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(familjen-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--encre:#161616;--gris:#5f5f5f;--trait:#e2e2e2;--fond:#fff}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.3 "Familjen Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:inherit;text-decoration:none}
+button{font:500 15px/1 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;border:0;border-radius:0;background:none;color:inherit;min-height:44px;padding:0 14px;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #161616;outline-offset:-5px}
+button[aria-pressed=true]:focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+header,main,#acces,#installer,footer{max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+h1{margin:0;font-size:28px;line-height:1.05;letter-spacing:-.03em}
+#looks,#acces div{display:flex;background:#eee}
+#looks button[aria-pressed=true],#acces button[aria-pressed=true]{background:#161616;color:#fff}
+/* ce qu'on peut ouvrir : le réglage */
+#acces{padding:0 16px 12px}
+#acces button{flex:1;padding:0 6px}
+#acces p{margin:8px 0 0;font-size:15px;color:var(--gris)}
+@media(min-width:680px){#acces{display:flex;align-items:center;gap:16px}#acces button{flex:none;padding:0 16px}#acces p{margin:0}}
+/* l'installation : un aplat noir, qui disparaît une fois l'appli posée */
+#installer{background:#161616;color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+#installer p{margin:0;flex:1 1 260px;font-size:16px;line-height:1.3}
+#installer b{display:block;font-size:19px;line-height:1.1;letter-spacing:-.015em;margin-bottom:4px}
+#installer button{border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:0}
+#installer #poser{background:#f2dc8a;color:#161616;text-decoration:none;font-weight:600;padding:0 16px}
+#installer button:focus-visible{outline-color:#fff;outline-offset:2px}
+h2{margin:0;font-weight:500;font-size:15px;color:var(--gris)}
+.partie{margin:0;font-size:23px;font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--encre)}
+.g>div{display:grid}
+/* les aplats : chaque outil remplit sa case */
+.aplats h2{padding:16px 16px 6px}
+.aplats .partie{padding:20px 16px 8px}
+.aplats .g>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:680px){.aplats .g>div.n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.aplats .g a,.aplats .loin{min-height:104px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--c);color:var(--e)}
+.aplats .g a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.aplats .g a:focus-visible{outline-color:var(--e)}
+.aplats .g b{font-size:23px;line-height:1;letter-spacing:-.03em;overflow-wrap:break-word}
+.aplats .g span{font-size:14px;line-height:1.2}
+.aplats .g i{display:none}
+.aplats .g>div.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:679px){.aplats .n3 b{font-size:19px}.aplats .n3 a,.aplats .n3 .loin{padding:12px 10px}}
+.aplats .g>div.chaine{grid-template-columns:minmax(0,1fr)}
+.aplats .chaine a{min-height:68px;gap:4px;justify-content:center}
+@media(min-width:680px){.aplats .g>div.chaine{grid-template-columns:repeat(5,minmax(0,1fr))}.aplats .chaine a{min-height:132px;justify-content:space-between}}
+/* la liste : une ligne par outil */
+.liste main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:4px 40px;padding:0 16px}
+.liste .partie,.liste .fermes{grid-column:1/-1}
+.liste .partie{padding:18px 0 0}
+.liste h2{padding:12px 0 4px}
+.liste .g a,.liste .loin{display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 14px;align-items:center;min-height:52px;padding:7px 0;border-top:1px solid var(--trait)}
+.liste .g i{width:18px;height:18px;background:var(--c);grid-row:1/span 2}
+.liste .g b{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.liste .g span{font-size:14px;color:var(--gris);line-height:1.2}
+.liste .g a:hover b{text-decoration:underline;text-underline-offset:4px}
+/* les outils fermés : leur nom seulement, rien à toucher */
+.aplats .fermes{padding:0 16px}
+.aplats .fermes .partie{padding-left:0}
+.fermes p{margin:0 0 6px;color:var(--gris);font-size:15px;max-width:60ch}
+.fermes ul{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:0 16px}
+.fermes li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:center;min-height:34px;font-size:16px;line-height:1.15}
+.fermes li i{width:12px;height:12px;background:var(--c)}
+footer{padding:20px 16px 40px;display:flex;flex-wrap:wrap;gap:0 22px;color:var(--gris);align-items:center}
+footer a,footer button{min-height:44px;padding:0;display:inline-flex;align-items:center;font-size:16px;font-weight:400;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--encre)}
+#reseau{flex-basis:100%;margin:0}
+</style>
+</head>
+<body class="aplats">
+<header><h1>Outils Shōnen</h1><div id="looks" role="group" aria-label="Présentation"><button type="button" data-look="aplats">aplats</button><button type="button" data-look="liste">liste</button></div></header>
+<section id="acces" aria-label="Ce que tu peux ouvrir"><div role="group" aria-label="Avec quel compte"><button type="button" data-qui="sans">sans Claude</button><button type="button" data-qui="equipe">équipe</button><button type="button" data-qui="tout">tout</button></div><p id="dit" aria-live="polite"></p></section>
+<section id="installer" aria-label="Installer" hidden><p><b id="i-titre"></b><span id="i-texte"></span></p><button type="button" id="poser" hidden>Installer</button><button type="button" id="cacher">Masquer</button></section>
+<main id="page"></main>
+<footer id="pied"></footer>
+<noscript><p style="padding:16px">Cette page a besoin de JavaScript. Le site de la compagnie : <a href="https://www.shonen.info/" style="text-decoration:underline">shonen.info</a></p></noscript>
+<script>
+{
+/* QUI PEUT OUVRIR, dernier mot de chaque ligne :
+   "tous"    sans compte Claude
+   "equipe"  avec un compte Claude de la compagnie
+   "prive"   seulement le compte Claude qui a fait l'outil
+   Quand un partage change sur claude.ai, on change ce mot ici, et VERSION dans sw.js.
+   Relevé le 29 décembre 2026. */
+const A="https://claude.ai/artifact/",N="#161616",B="#fff";
+const OUTILS=[
+["pour tout le monde",[
+ ["Mes notes","un carnet, sur ton appareil","https://ericminhcuong.github.io/notes/","#ecd9a0",N,"tous"],
+ ["Le site","shonen.info","https://www.shonen.info/","#a5dbd6",N,"tous"],
+ ["Créations","les pièces","https://www.shonen.info/creations","#f4b3a3",N,"tous"],
+ ["Calendrier","les dates publiques","https://www.shonen.info/calendrier-1","#d3e08a",N,"tous"]]],
+["la chaîne",[
+ ["Visio","on se parle",A+"THxMmG2NBxEcEXe7ijLRna","#c4c4c4",N,"prive"],
+ ["To-do","on se répartit les tâches",A+"38HWoycsz9k2xFw3E5g8wB","#f2dc8a",N,"prive"],
+ ["Carnet","on relance",A+"5GrwroELUaNS8b96s5PiET","#f5b56b",N,"equipe"],
+ ["Feuilles de route","on part en tournée",A+"HVhqn4q6AkTXqpbMmjkywW","#b4d8b6",N,"equipe"],
+ ["Agenda","six mois d’un coup d’œil",A+"R4uwSnUqJErqLZMwtsMBWU","#8fb2f7",N,"prive"]]],
+["parler, écrire",[
+ ["La boucle","messagerie d’équipe",A+"M92mL1efwSscWE3h8GohWM","#c9c7e6",N,"prive"],
+ ["Courrier","s’ouvre sur le Mac","","#d4d4d4",N,"prive"]]],
+["projets et com",[
+ ["Carte des projets","pièces, lieux, dates",A+"X78i2hRReMiEar8pK8SSdp","#b0d3df",N,"prive"],
+ ["Fil réseaux","les chiffres en direct",A+"TF857Wf6rpug3BNXV67HaZ","#e9bfe0",N,"prive"],
+ ["Point com","le bilan de la semaine",A+"7SMgcsDrQaP3qDUUN5j3mK","#eab3ac",N,"prive"]]],
+["dessin et musique",[
+ ["Alphabet","composer les pages",A+"RZEZ9zFA6Nq4DvmZgEixRf","#cbbcec",N,"prive"],
+ ["Atelier dessins","les dessins de la revue",A+"H7BFGjqV4sYiKL4F6YVuYv","#b0c6e8",N,"prive"],
+ ["Table à calques","détourer, retoucher",A+"Vrva5DGngn7MtHiaiJeUBz","#e6cfa8",N,"prive"],
+ ["Scratch","couper, mixer un morceau",A+"AMXPXDB8QgXTidCzJhZH1i","#f2bea0",N,"prive"]]]];
+const REVUE=[
+ ["Atelier de la revue","",A+"5aPY8QmJyw4bT3PKX3W7vS","#bdbdbd",N,"prive"],
+ ["Chemin de fer","",A+"Nra73kaRcN7KFXKRkNKMTh","#bdbdbd",N,"prive"],
+ ["Bouclage","",A+"GN3wVeNHdv8hCo7ewEtCi3","#bdbdbd",N,"prive"],
+ ["Fond continu","",A+"KGpgRg5G72C1s68cx4axWe","#bdbdbd",N,"prive"]];
+const $=i=>document.getElementById(i),garde={lis(k){try{return localStorage.getItem("outils-"+k)}catch{return null}},ecris(k,v){try{localStorage.setItem("outils-"+k,v)}catch{}}};
+const tuile=([n,d,u,c,e])=>{const s=`style="--c:${c};--e:${e}"`,x=`<i></i><b>${n}</b><span>${d}</span>`;return u?`<a href="${u}" target="_blank" rel="noopener noreferrer" ${s}>${x}</a>`:`<div class="loin" ${s}>${x}</div>`};
+const groupe=(t,l)=>l.length?`<section class="g">${t?`<h2>${t}</h2>`:""}<div class="${t==="la chaîne"?"chaine":"n"+Math.min(l.length,4)}">${l.map(tuile).join("")}</div></section>`:"";
+const partie=t=>`<h2 class="partie">${t}</h2>`;
+const fermes=(t,p,l)=>l.length?`<section class="fermes">${partie(t)}<p>${p}</p><ul>${l.map(x=>`<li style="--c:${x[3]}"><i></i>${x[0]}</li>`).join("")}</ul></section>`:"";
+const TOUT=OUTILS.flatMap(g=>g[1]).concat(REVUE),pour=q=>TOUT.filter(x=>x[5]===q);
+const DIT={sans:"Ce qui s’ouvre sans compte Claude.",equipe:"Avec un compte Claude de la compagnie.",tout:"Tous les outils. Il faut le compte Claude qui les a faits."};
+function montre(q){
+  if(!DIT[q])q="sans";
+  let h=partie("Ouvert à tous")+groupe("",pour("tous")),pied="";
+  if(q==="tout"){
+    h+=partie("Avec un compte Claude")+OUTILS.map(([t,l])=>groupe(t,l.filter(x=>x[5]!=="tous"))).join("");
+    const r=REVUE.filter(x=>x[5]!=="tous");
+    if(r.length)pied=`<span>Danser in socius :</span>`+r.map(x=>`<a href="${x[2]}" target="_blank" rel="noopener noreferrer">${x[0]}</a>`).join("");
+  }else{
+    h+=q==="equipe"?partie("Avec un compte Claude de l’équipe")+groupe("",pour("equipe")):fermes("Pour l’équipe","Il faut un compte Claude de la compagnie.",pour("equipe"));
+    h+=fermes("Pas encore partagés","Ces outils existent. Ils ne s’ouvrent que pour la personne qui les a faits.",pour("prive"));
+  }
+  $("page").innerHTML=h;
+  $("pied").innerHTML=pied+`<button type="button" id="aide">Installer l’appli</button><p id="reseau" hidden>Hors ligne. La page s’affiche, les outils attendent le réseau.</p>`;
+  $("aide").hidden=posee()||!$("installer").hidden;$("aide").onclick=()=>{garde.ecris("aide","");installer(true)};
+  $("dit").textContent=DIT[q];
+  document.querySelectorAll("[data-qui]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.qui===q));
+  reseau();
+}
+function look(v){if(v!=="liste")v="aplats";document.body.className=v;document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===v))}
+function reseau(){$("reseau").hidden=navigator.onLine!==false}
+addEventListener("online",reseau);addEventListener("offline",reseau);
+document.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{look(b.dataset.look);garde.ecris("look",b.dataset.look)});
+document.querySelectorAll("[data-qui]").forEach(b=>b.onclick=()=>{montre(b.dataset.qui);garde.ecris("qui",b.dataset.qui)});
+
+/* ---- installer : la bonne phrase selon l'appareil ---- */
+let invite=null;
+const debout=matchMedia("(display-mode: standalone)");
+function posee(){return debout.matches||navigator.standalone===true}
+function conseil(){
+  const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>0);
+  if(ios){
+    if(/Instagram|FBAN|FBAV|LinkedIn|Slack/i.test(u)||!/Safari\//.test(u))return ["Installer sur l’écran d’accueil","Ouvre d’abord cette page dans Safari."];
+    return ["Installer sur l’écran d’accueil","Touche Partager, puis « Sur l’écran d’accueil », puis Ajouter. Si tu ne vois pas Partager, il est dans le bouton « … »."];
+  }
+  if(invite)return [/Android/.test(u)?"Installer sur l’écran d’accueil":"Installer sur l’ordinateur","Un clic, et l’appli s’ouvre comme les autres."];
+  if(/Android/.test(u))return ["Installer sur l’écran d’accueil","Ouvre le menu du navigateur, puis « Ajouter à l’écran d’accueil » ou « Installer »."];
+  if(/Firefox\//.test(u))return ["Installer sur l’ordinateur","Ouvre cette page dans Safari ou dans Chrome pour l’installer."];
+  if(/Chrome\/|Edg\//.test(u))return ["Installer sur l’ordinateur","Clique sur l’icône d’installation, à droite de l’adresse. Sinon, cherche « Installer » dans le menu du navigateur."];
+  if(/Macintosh/.test(u)&&/Safari\//.test(u))return ["Installer dans le Dock","Dans Safari, menu Fichier, puis « Ajouter au Dock… »."];
+  return ["Installer l’appli","Ouvre cette page dans Safari ou dans Chrome."];
+}
+function installer(vu){
+  const z=$("installer"),[t,x]=conseil();
+  $("i-titre").textContent=t;$("i-texte").textContent=x;$("poser").hidden=!invite;
+  z.hidden=posee()||garde.lis("aide")==="non";
+  if($("aide"))$("aide").hidden=posee()||!z.hidden;
+  if(vu&&!z.hidden)z.scrollIntoView({block:"center"});
+}
+$("cacher").onclick=()=>{garde.ecris("aide","non");installer()};
+$("poser").onclick=async()=>{const i=invite;invite=null;if(i){i.prompt();await i.userChoice}installer()};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;installer()});
+addEventListener("appinstalled",()=>{invite=null;garde.ecris("aide","non");installer()});
+debout.addEventListener("change",()=>installer());
+
+look(garde.lis("look"));montre(garde.lis("qui"));installer();
+
+/* ---- hors ligne et mises à jour ---- */
+const ouverte=Date.now();
+if("serviceWorker" in navigator){
+  const avant=!!navigator.serviceWorker.controller;let fait=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(avant&&!fait){fait=true;location.reload()}});
+  navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).then(r=>{
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible"||!navigator.onLine)return;
+      /* une appli laissée ouverte des heures se relit toute seule */
+      if(Date.now()-ouverte>36e5)location.reload();else r.update().catch(()=>{})})}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
