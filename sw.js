@@ -1,6 +1,6 @@
 /* Outils Shōnen, hors ligne.
    À chaque changement de la page : changer VERSION, puis envoyer les fichiers. */
-const VERSION="2026-12-29.7";
+const VERSION="2026-12-30.1";
 const PREFIXE="outils-shonen-",CACHE=PREFIXE+VERSION;
 const FICHIERS=["./","manifest.webmanifest","familjen-latin.woff2","familjen-latin-ext.woff2","icone-180.png","icone-192.png","icone-512.png","icone-512-maskable.png"];
 const adresse=f=>new URL(f,self.registration.scope).href;
