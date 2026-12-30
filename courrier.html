@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courrier</title>
+<body style="font:20px/1.5 Helvetica,Arial,sans-serif;margin:15vh auto;max-width:560px;padding:0 20px">
+<h1 style="font-weight:500">Courrier s'ouvre sur le Mac.</h1>
+<p>Tu peux fermer cet onglet. Si rien ne se passe : <a href="shonen-app://courrier">ouvrir Courrier</a>.</p>
+<script>
+// Relais : la page Outils sur claude.ai ne peut pas ouvrir une appli du Mac, une page ordinaire le peut.
+location.href = "shonen-app://courrier";
+setTimeout(function () { window.close(); }, 2000);
+</script>
